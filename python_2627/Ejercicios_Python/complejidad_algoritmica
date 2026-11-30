@@ -1,0 +1,14 @@
+def ej3():
+    lista = [4, 2, 7, 3, 5, 8, 1]
+
+    salida = [-1] * len(lista)
+
+    for i in range(len(lista)):
+        j = i+1
+        while j < len(lista):
+            if lista[j] > lista[i]:
+                salida[i] = lista[j]
+                break
+            j+=1
+    print(f"Lista de entrada: {lista} \n Lista de salida: {salida}")
+ej3()
