@@ -1,0 +1,16 @@
+# Dependencias (se regeneran con npm install)
+node_modules/
+
+# Configuración local con contraseñas: NUNCA se sube
+.env
+
+# Logs
+npm-debug.log*
+*.log
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
