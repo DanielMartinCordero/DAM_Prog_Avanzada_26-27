@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación · Autoescuela</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <style>
+    .esquema { width: 100%; height: auto; display: block; }
+    .esquema text { font-family: system-ui, "Segoe UI", sans-serif; fill: var(--texto); }
+    .esquema .titulo { font-weight: 700; font-size: 17px; }
+    .esquema .sub { font-size: 12px; fill: var(--suave); }
+    .esquema .mono { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
+    .esquema .flecha-txt { font-size: 12.5px; }
+    .esquema .zona { fill: #fff; stroke: var(--borde); stroke-width: 1.5; }
+    .esquema .caja { fill: var(--fondo); stroke: var(--borde); }
+    .esquema .linea { stroke: var(--primario); stroke-width: 2; fill: none; }
+    .esquema .linea.vuelta { stroke: var(--ok); stroke-dasharray: 6 4; }
+    .esquema .linea.gris { stroke: var(--suave); stroke-dasharray: 3 3; }
+    .pasos { counter-reset: paso; list-style: none; padding: 0; margin: 0; }
+    .pasos li { counter-increment: paso; position: relative; padding: 8px 0 8px 40px; border-bottom: 1px solid var(--borde); }
+    .pasos li:last-child { border-bottom: 0; }
+    .pasos li::before { content: counter(paso); position: absolute; left: 0; top: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--primario); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .85rem; }
+    code { background: var(--fondo); border: 1px solid var(--borde); border-radius: 4px; padding: 0 4px; font-size: .9em; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+    th { color: var(--suave); font-weight: 600; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/">🚗 Autoescuela</a>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/profesores.html">Profesores</a>
+      <a href="/alumnos.html">Alumnos</a>
+      <a href="/clases.html">Clases</a>
+      <a href="/docs/" class="activo">Documentación</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Cómo funciona la aplicación</h1>
+    <p>Tres piezas que se hablan por turnos: el <strong>navegador</strong> solo habla con el <strong>servidor</strong> (HTTP), y solo el servidor habla con <strong>MySQL</strong> (SQL).</p>
+
+    <section class="panel">
+      <h2>Esquema general</h2>
+      <svg class="esquema" viewBox="0 0 1000 560" role="img" aria-label="Navegador, servidor Express y MySQL, con las peticiones entre ellos">
+        <defs>
+          <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+          <marker id="pv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e7b3a"/></marker>
+          <marker id="pg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6878"/></marker>
+        </defs>
+
+        <!-- NAVEGADOR -->
+        <rect class="zona" x="10" y="10" width="270" height="420" rx="12"/>
+        <text class="titulo" x="28" y="40">1 · Navegador</text>
+        <text class="sub" x="28" y="58">carpeta public/ · lo que ve el usuario</text>
+        <rect class="caja" x="28" y="76" width="234" height="74" rx="8"/>
+        <text class="mono" x="40" y="98">index.html  profesores.html</text>
+        <text class="mono" x="40" y="116">alumnos.html  clases.html</text>
+        <text class="sub" x="40" y="138">estructura (formularios y tablas)</text>
+        <rect class="caja" x="28" y="162" width="234" height="40" rx="8"/>
+        <text class="mono" x="40" y="187">css/estilos.css</text>
+        <rect class="caja" x="28" y="214" width="234" height="110" rx="8"/>
+        <text class="mono" x="40" y="236">js/comun.js</text>
+        <text class="mono" x="52" y="256">api()  → usa fetch</text>
+        <text class="mono" x="52" y="274">enviarFormulario()</text>
+        <text class="mono" x="52" y="292">pintarTabla()</text>
+        <text class="mono" x="52" y="310">mostrarMensaje()</text>
+        <rect class="caja" x="28" y="336" width="234" height="78" rx="8"/>
+        <text class="mono" x="40" y="358">js/profesores.js</text>
+        <text class="mono" x="40" y="376">js/alumnos.js · js/clases.js</text>
+        <text class="sub" x="40" y="398">lógica de cada página</text>
+
+        <!-- SERVIDOR -->
+        <rect class="zona" x="365" y="10" width="290" height="420" rx="12"/>
+        <text class="titulo" x="383" y="40">2 · Servidor Node + Express</text>
+        <text class="sub" x="383" y="58">carpeta src/ · npm run dev · puerto 3000</text>
+        <rect class="caja" x="383" y="76" width="254" height="92" rx="8"/>
+        <text class="mono" x="395" y="98">app.js</text>
+        <text class="mono" x="407" y="118">express.json()  → req.body</text>
+        <text class="mono" x="407" y="136">express.static(public)</text>
+        <text class="mono" x="407" y="154">/api/... → routes/</text>
+        <rect class="caja" x="383" y="180" width="254" height="92" rx="8"/>
+        <text class="mono" x="395" y="202">routes/</text>
+        <text class="mono" x="407" y="222">profesores.js · alumnos.js</text>
+        <text class="mono" x="407" y="240">clases.js</text>
+        <text class="sub" x="407" y="260">router.get / post / put / delete</text>
+        <rect class="caja" x="383" y="284" width="122" height="54" rx="8"/>
+        <text class="mono" x="393" y="306">validar.js</text>
+        <text class="sub" x="393" y="326">campos e id</text>
+        <rect class="caja" x="515" y="284" width="122" height="54" rx="8"/>
+        <text class="mono" x="525" y="306">errores.js</text>
+        <text class="sub" x="525" y="326">404 · 409 · 500</text>
+        <rect class="caja" x="383" y="350" width="254" height="64" rx="8"/>
+        <text class="mono" x="395" y="372">db.js  → pool de conexiones</text>
+        <text class="mono" x="395" y="392">pool.query(sql, [valores])</text>
+
+        <!-- MYSQL -->
+        <rect class="zona" x="740" y="10" width="250" height="420" rx="12"/>
+        <text class="titulo" x="758" y="40">3 · MySQL</text>
+        <text class="sub" x="758" y="58">BD autoescuela · puerto 3306</text>
+        <rect class="caja" x="758" y="80" width="214" height="56" rx="8"/>
+        <text class="mono" x="770" y="102">profesores</text>
+        <text class="sub" x="770" y="122">dni y email únicos</text>
+        <rect class="caja" x="758" y="150" width="214" height="56" rx="8"/>
+        <text class="mono" x="770" y="172">alumnos</text>
+        <text class="sub" x="770" y="192">permiso AM · A2 · B</text>
+        <rect class="caja" x="758" y="240" width="214" height="74" rx="8"/>
+        <text class="mono" x="770" y="262">clases</text>
+        <text class="sub" x="770" y="282">alumno_id → alumnos</text>
+        <text class="sub" x="770" y="300">profesor_id → profesores</text>
+        <path class="linea gris" d="M960,136 C985,170 985,230 966,240" marker-end="url(#pg)"/>
+        <path class="linea gris" d="M960,206 C975,220 975,232 960,240" marker-end="url(#pg)"/>
+        <rect class="caja" x="758" y="330" width="214" height="84" rx="8"/>
+        <text class="mono" x="770" y="352">db/schema.sql</text>
+        <text class="mono" x="770" y="372">db/seed.sql</text>
+        <text class="sub" x="770" y="394">crean tablas y datos</text>
+
+        <!-- Navegador <-> Servidor -->
+        <path class="linea" d="M262,256 L383,130" marker-end="url(#pa)"/>
+        <text class="flecha-txt" x="285" y="168" fill="#1f5fa8">fetch</text>
+        <path class="linea vuelta" d="M383,150 L262,290" marker-end="url(#pv)"/>
+        <text class="flecha-txt" x="300" y="246" fill="#1e7b3a">JSON</text>
+        <path class="linea gris" d="M383,110 L262,113" marker-end="url(#pg)"/>
+        <text class="sub" x="292" y="104">HTML/CSS/JS</text>
+
+        <!-- Servidor <-> MySQL -->
+        <path class="linea" d="M637,372 L758,280" marker-end="url(#pa)"/>
+        <text class="flecha-txt" x="672" y="306" fill="#1f5fa8">SQL</text>
+        <path class="linea vuelta" d="M758,300 L637,392" marker-end="url(#pv)"/>
+        <text class="flecha-txt" x="680" y="372" fill="#1e7b3a">filas</text>
+
+        <!-- .env -->
+        <rect x="383" y="470" width="254" height="56" rx="8" fill="#fff8e1" stroke="#e0c46c"/>
+        <text class="mono" x="395" y="492">.env (no se sube a git)</text>
+        <text class="sub" x="395" y="512">DB_HOST · DB_USER · DB_PASSWORD · DB_NAME</text>
+        <path class="linea gris" d="M510,470 L510,416" marker-end="url(#pg)"/>
+
+        <!-- Leyenda -->
+        <line class="linea" x1="20" y1="470" x2="60" y2="470"/><text class="sub" x="68" y="474">petición (ida)</text>
+        <line class="linea vuelta" x1="20" y1="494" x2="60" y2="494"/><text class="sub" x="68" y="498">respuesta (vuelta)</text>
+        <line class="linea gris" x1="20" y1="518" x2="60" y2="518"/><text class="sub" x="68" y="522">ficheros estáticos / configuración / clave ajena</text>
+        <text class="sub" x="740" y="474">El navegador NUNCA habla con MySQL:</text>
+        <text class="sub" x="740" y="492">siempre pasa por el servidor, que valida</text>
+        <text class="sub" x="740" y="510">y guarda la contraseña en secreto.</text>
+      </svg>
+    </section>
+
+    <section class="panel">
+      <h2>Viaje de una petición: «Guardar profesor»</h2>
+      <ol class="pasos">
+        <li>Pulsas <em>Guardar</em> en <code>profesores.html</code>; <code>js/profesores.js</code> llama a <code>enviarFormulario()</code>.</li>
+        <li><code>fetch</code> envía <code>POST /api/profesores</code> con el cuerpo <code>{"nombre":"Ana", ...}</code> en JSON.</li>
+        <li>Express (<code>app.js</code>) convierte el JSON en <code>req.body</code> y lo pasa a <code>router.post('/')</code> de <code>routes/profesores.js</code>.</li>
+        <li>Se valida con <code>validar.js</code>. Si falta algo → responde <strong>400</strong> y la web lo pinta en rojo.</li>
+        <li><code>pool.query('INSERT INTO profesores SET ?', [datos])</code> lo guarda en MySQL. Si el DNI ya existe, MySQL da error y <code>errores.js</code> lo traduce a <strong>409</strong>.</li>
+        <li>El servidor responde <strong>201</strong> con el profesor creado (JSON).</li>
+        <li>La web muestra «Profesor … guardado» y hace <code>GET /api/profesores</code> para repintar la tabla con <code>pintarTabla()</code>.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>Rutas de la API</h2>
+      <table>
+        <tr><th>Método</th><th>Ruta</th><th>Qué hace</th><th>SQL</th><th>Respuesta</th></tr>
+        <tr><td>GET</td><td><code>/api/salud</code></td><td>¿hay conexión con MySQL?</td><td><code>SELECT 1</code></td><td>200 · 503</td></tr>
+        <tr><td>GET</td><td><code>/api/profesores</code></td><td>listar</td><td><code>SELECT</code></td><td>200</td></tr>
+        <tr><td>GET</td><td><code>/api/profesores/:id</code></td><td>ver uno</td><td><code>SELECT … WHERE id = ?</code></td><td>200 · 404</td></tr>
+        <tr><td>POST</td><td><code>/api/profesores</code></td><td>crear (JSON en el cuerpo)</td><td><code>INSERT</code></td><td>201 · 400 · 409</td></tr>
+        <tr><td>PUT</td><td><code>/api/profesores/:id</code></td><td>modificar campos enviados</td><td><code>UPDATE</code></td><td>200 · 400 · 404 · 409</td></tr>
+        <tr><td>DELETE</td><td><code>/api/profesores/:id</code></td><td>borrar</td><td><code>DELETE</code></td><td>204 · 404 · 409</td></tr>
+      </table>
+      <p>Igual para <code>/api/alumnos</code> y <code>/api/clases</code>. <code>GET /api/clases</code> acepta filtros: <code>?fecha=</code>, <code>?alumno_id=</code>, <code>?profesor_id=</code>, <code>?estado=</code>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Códigos de respuesta</h2>
+      <table>
+        <tr><td><strong>200</strong> OK</td><td><strong>201</strong> creado</td><td><strong>204</strong> borrado</td></tr>
+        <tr><td><strong>400</strong> datos no válidos</td><td><strong>404</strong> no existe</td><td><strong>409</strong> DNI/email repetido o tiene clases</td></tr>
+        <tr><td><strong>503</strong> sin conexión con MySQL</td><td><strong>500</strong> error interno</td><td></td></tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

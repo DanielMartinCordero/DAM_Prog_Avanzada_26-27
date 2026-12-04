@@ -22,6 +22,7 @@ src/validar.js utilidades de validación
 src/routes/    profesores.js, alumnos.js, clases.js
 src/middlewares/errores.js   404 y traducción de errores de MySQL
 pruebas.http   peticiones de ejemplo (extensión REST Client)
+docs/          esquema de funcionamiento (http://localhost:3000/docs/)
 ```
 
 ## Endpoints
