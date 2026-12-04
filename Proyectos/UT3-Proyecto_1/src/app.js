@@ -18,7 +18,12 @@ app.get('/api/salud', async (req, res) => {
     await pool.query('SELECT 1');
     res.json({ estado: 'ok', baseDeDatos: 'conectada' });
   } catch (err) {
-    res.status(503).json({ estado: 'error', baseDeDatos: 'sin conexión', detalle: err.code });
+    res.status(503).json({
+      estado: 'error',
+      baseDeDatos: 'sin conexión',
+      detalle: err.code,
+      error: `No se puede conectar con MySQL (${err.code}). Revisa el .env y reinicia el servidor`
+    });
   }
 });
 
