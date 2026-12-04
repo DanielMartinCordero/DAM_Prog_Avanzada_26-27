@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clases · Autoescuela</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/">🚗 Autoescuela</a>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/profesores.html">Profesores</a>
+      <a href="/alumnos.html">Alumnos</a>
+      <a href="/clases.html" class="activo">Clases</a>
+      <a href="/docs/">Documentación</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Clases prácticas</h1>
+
+    <section class="panel">
+      <h2>Programar clase</h2>
+      <form id="formulario" class="formulario">
+        <label>Alumno <select name="alumno_id" id="alumno" required></select></label>
+        <label>Profesor <select name="profesor_id" id="profesor" required></select></label>
+        <label>Fecha <input name="fecha" type="date" required></label>
+        <label>Hora <input name="hora_inicio" type="time" required></label>
+        <label>Duración (min) <input name="duracion_min" type="number" min="15" max="180" step="5" value="45" required></label>
+        <label class="ancho">Observaciones <input name="observaciones" maxlength="255"></label>
+        <div class="acciones"><button type="submit">Programar clase</button></div>
+      </form>
+      <p id="mensaje" class="mensaje" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Listado</h2>
+      <table>
+        <thead>
+          <tr><th>Fecha</th><th>Hora</th><th>Alumno</th><th>Profesor</th><th>Duración</th><th>Estado</th><th>Observaciones</th></tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/js/comun.js"></script>
+  <script src="/js/clases.js"></script>
+</body>
+</html>
