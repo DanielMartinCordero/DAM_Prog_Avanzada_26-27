@@ -8,6 +8,7 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'autoescuela',
+  charset: 'utf8mb4', // tildes y ñ correctas
   waitForConnections: true,
   connectionLimit: 10,
   dateStrings: true // devuelve DATE/TIMESTAMP como texto ('2026-12-01'), sin líos de zona horaria
