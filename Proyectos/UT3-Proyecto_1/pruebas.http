@@ -1,0 +1,68 @@
+### Pruebas de la API (extensión "REST Client" de VS Code: pulsa "Send Request")
+@url = http://localhost:3000/api
+
+### Salud: ¿responde la API y la BD?
+GET {{url}}/salud
+
+### ---------- PROFESORES ----------
+GET {{url}}/profesores
+
+###
+GET {{url}}/profesores/1
+
+###
+POST {{url}}/profesores
+Content-Type: application/json
+
+{ "nombre": "Andrés", "apellidos": "Prieto Luna", "dni": "99887766K", "email": "andres.prieto@autoescuela.test", "telefono": "600777888" }
+
+###
+PUT {{url}}/profesores/1
+Content-Type: application/json
+
+{ "telefono": "600999000" }
+
+### Debe dar 409: el profesor 1 tiene clases
+DELETE {{url}}/profesores/1
+
+### ---------- ALUMNOS ----------
+GET {{url}}/alumnos
+
+###
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{ "nombre": "Irene", "apellidos": "Campos Ruiz", "dni": "77889900T", "fecha_nacimiento": "2007-05-10", "permiso": "B" }
+
+### Debe dar 400: falta fecha_nacimiento
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{ "nombre": "Sin", "apellidos": "Fecha", "dni": "12121212A" }
+
+### ---------- CLASES ----------
+GET {{url}}/clases
+
+### Filtros: por fecha, alumno, profesor o estado
+GET {{url}}/clases?fecha=2026-12-03
+
+###
+GET {{url}}/clases?profesor_id=2&estado=programada
+
+###
+POST {{url}}/clases
+Content-Type: application/json
+
+{ "alumno_id": 2, "profesor_id": 1, "fecha": "2026-12-09", "hora_inicio": "12:00" }
+
+### Marcar una clase como realizada
+PUT {{url}}/clases/3
+Content-Type: application/json
+
+{ "estado": "realizada", "observaciones": "Buen control del embrague" }
+
+### Debe dar 400: el alumno 999 no existe
+POST {{url}}/clases
+Content-Type: application/json
+
+{ "alumno_id": 999, "profesor_id": 1, "fecha": "2026-12-09", "hora_inicio": "13:00" }
