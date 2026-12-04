@@ -5,6 +5,9 @@
 --           o en consola: mysql -u root -p < db/schema.sql
 -- ============================================================
 
+-- Asegura que tildes y ñ se guardan bien, se ejecute desde donde se ejecute
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS autoescuela;
 CREATE DATABASE autoescuela
   CHARACTER SET utf8mb4

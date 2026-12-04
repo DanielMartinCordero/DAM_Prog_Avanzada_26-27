@@ -3,6 +3,9 @@
 -- Ejecutar DESPUÉS de schema.sql. Datos inventados.
 -- ============================================================
 
+-- Asegura que tildes y ñ se guardan bien, se ejecute desde donde se ejecute
+SET NAMES utf8mb4;
+
 USE autoescuela;
 
 INSERT INTO profesores (nombre, apellidos, dni, email, telefono) VALUES

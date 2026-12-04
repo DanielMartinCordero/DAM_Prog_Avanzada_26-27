@@ -1,11 +1,16 @@
 // Punto de entrada de la API de la autoescuela
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
+const path = require('path');
 const express = require('express');
 const pool = require('./db');
 const { noEncontrado, manejarErrores } = require('./middlewares/errores');
 
 const app = express();
 app.use(express.json());
+
+// Interfaz web (HTML, CSS y JS del navegador) y página de documentación
+app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use('/docs', express.static(path.join(__dirname, '..', 'docs')));
 
 // Comprobación rápida de que la API y la base de datos responden
 app.get('/api/salud', async (req, res) => {
@@ -26,5 +31,5 @@ app.use(manejarErrores);
 
 const PORT = Number(process.env.PORT) || 3000;
 app.listen(PORT, () => {
-  console.log(`API de la autoescuela escuchando en http://localhost:${PORT}`);
+  console.log(`Autoescuela en marcha: http://localhost:${PORT}`);
 });
