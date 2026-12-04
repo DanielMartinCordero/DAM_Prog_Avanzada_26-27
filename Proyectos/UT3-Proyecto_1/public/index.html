@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio · Autoescuela</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/">🚗 Autoescuela</a>
+    <nav>
+      <a href="/" class="activo">Inicio</a>
+      <a href="/profesores.html">Profesores</a>
+      <a href="/alumnos.html">Alumnos</a>
+      <a href="/clases.html">Clases</a>
+      <a href="/docs/">Documentación</a>
+    </nav>
+  </header>
+  <main>
+    <section class="portada">
+      <h1>Gestión de la autoescuela</h1>
+      <p>Secretaría: da de alta profesores y alumnos y programa las clases prácticas.</p>
+    </section>
+    <section class="tarjetas">
+      <a class="tarjeta" href="/profesores.html">
+        <h2>Profesores</h2>
+        <p>Alta y listado del equipo docente.</p>
+      </a>
+      <a class="tarjeta" href="/alumnos.html">
+        <h2>Alumnos</h2>
+        <p>Matrícula y listado de alumnos por permiso.</p>
+      </a>
+      <a class="tarjeta" href="/clases.html">
+        <h2>Clases</h2>
+        <p>Programación de clases prácticas.</p>
+      </a>
+    </section>
+    <p id="estado" class="estado">Comprobando conexión…</p>
+  </main>
+  <script src="/js/comun.js"></script>
+  <script>
+    api('/api/salud')
+      .then(() => {
+        const e = document.getElementById('estado');
+        e.textContent = 'Servidor y base de datos conectados';
+        e.classList.add('ok');
+      })
+      .catch((err) => {
+        const e = document.getElementById('estado');
+        e.textContent = 'Sin conexión: ' + err.message;
+        e.classList.add('error');
+      });
+  </script>
+</body>
+</html>

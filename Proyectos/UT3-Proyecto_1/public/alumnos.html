@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumnos · Autoescuela</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/">🚗 Autoescuela</a>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/profesores.html">Profesores</a>
+      <a href="/alumnos.html" class="activo">Alumnos</a>
+      <a href="/clases.html">Clases</a>
+      <a href="/docs/">Documentación</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Alumnos</h1>
+
+    <section class="panel">
+      <h2>Nuevo alumno</h2>
+      <form id="formulario" class="formulario">
+        <label>Nombre <input name="nombre" required maxlength="50"></label>
+        <label>Apellidos <input name="apellidos" required maxlength="100"></label>
+        <label>DNI <input name="dni" required pattern="[0-9]{8}[A-Za-z]" title="8 números y una letra" placeholder="12345678Z"></label>
+        <label>Email <input name="email" type="email" maxlength="100"></label>
+        <label>Teléfono <input name="telefono" type="tel" maxlength="15"></label>
+        <label>Fecha de nacimiento <input name="fecha_nacimiento" type="date" required></label>
+        <label>Permiso
+          <select name="permiso" required>
+            <option value="B" selected>B (coche)</option>
+            <option value="A2">A2 (moto)</option>
+            <option value="AM">AM (ciclomotor)</option>
+          </select>
+        </label>
+        <div class="acciones"><button type="submit">Guardar alumno</button></div>
+      </form>
+      <p id="mensaje" class="mensaje" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Listado</h2>
+      <table>
+        <thead>
+          <tr><th>Nombre</th><th>DNI</th><th>Permiso</th><th>Nacimiento</th><th>Teléfono</th></tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/js/comun.js"></script>
+  <script src="/js/alumnos.js"></script>
+</body>
+</html>
