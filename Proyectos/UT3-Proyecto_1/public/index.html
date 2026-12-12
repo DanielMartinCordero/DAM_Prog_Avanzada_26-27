@@ -6,21 +6,24 @@
   <title>Inicio · Autoescuela</title>
   <link rel="stylesheet" href="/css/estilos.css">
 </head>
-<body>
+<body data-roles="admin">
   <header class="cabecera">
     <a class="marca" href="/">🚗 Autoescuela</a>
     <nav>
-      <a href="/" class="activo">Inicio</a>
-      <a href="/profesores.html">Profesores</a>
-      <a href="/alumnos.html">Alumnos</a>
-      <a href="/clases.html">Clases</a>
+      <a href="/" data-rol="admin" class="activo">Inicio</a>
+      <a href="/profesores.html" data-rol="admin">Profesores</a>
+      <a href="/alumnos.html" data-rol="admin">Alumnos</a>
+      <a href="/clases.html" data-rol="admin">Clases</a>
+      <a href="/usuarios.html" data-rol="admin">Usuarios</a>
+      <a href="/cancelaciones.html" data-rol="admin">Cancelaciones</a>
+      <a href="/mis-clases.html" data-rol="profesor alumno">Mis clases</a>
       <a href="/docs/">Documentación</a>
     </nav>
   </header>
   <main>
     <section class="portada">
       <h1>Gestión de la autoescuela</h1>
-      <p>Secretaría: da de alta profesores y alumnos y programa las clases prácticas.</p>
+      <p>Administración: da de alta profesores, alumnos y usuarios, programa las clases y resuelve las cancelaciones.</p>
     </section>
     <section class="tarjetas">
       <a class="tarjeta" href="/profesores.html">
@@ -35,11 +38,31 @@
         <h2>Clases</h2>
         <p>Programación de clases prácticas.</p>
       </a>
+      <a class="tarjeta" href="/usuarios.html">
+        <h2>Usuarios</h2>
+        <p>Cuentas de acceso: alta, baja y contraseñas.</p>
+      </a>
+      <a class="tarjeta" href="/cancelaciones.html">
+        <h2>Cancelaciones</h2>
+        <p id="pendientes">Solicitudes de cancelación de clases.</p>
+      </a>
     </section>
     <p id="estado" class="estado">Comprobando conexión…</p>
   </main>
   <script src="/js/comun.js"></script>
   <script>
+    // Aviso en la tarjeta si hay cancelaciones esperando respuesta
+    usuarioActual
+      .then(() => api('/api/cancelaciones?estado=pendiente'))
+      .then((pendientes) => {
+        if (pendientes.length > 0) {
+          const p = document.getElementById('pendientes');
+          p.textContent = `${pendientes.length} solicitud(es) pendiente(s) de revisar`;
+          p.classList.add('aviso');
+        }
+      })
+      .catch(() => {});
+
     api('/api/salud')
       .then(() => {
         const e = document.getElementById('estado');

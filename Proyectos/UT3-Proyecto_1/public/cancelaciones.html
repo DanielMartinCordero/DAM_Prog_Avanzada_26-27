@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancelaciones · Autoescuela</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body data-roles="admin">
+  <header class="cabecera">
+    <a class="marca" href="/">🚗 Autoescuela</a>
+    <nav>
+      <a href="/" data-rol="admin">Inicio</a>
+      <a href="/profesores.html" data-rol="admin">Profesores</a>
+      <a href="/alumnos.html" data-rol="admin">Alumnos</a>
+      <a href="/clases.html" data-rol="admin">Clases</a>
+      <a href="/usuarios.html" data-rol="admin">Usuarios</a>
+      <a href="/cancelaciones.html" data-rol="admin" class="activo">Cancelaciones</a>
+      <a href="/mis-clases.html" data-rol="profesor alumno">Mis clases</a>
+      <a href="/docs/">Documentación</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Solicitudes de cancelación</h1>
+    <p id="mensaje" class="mensaje" role="status"></p>
+
+    <section class="panel">
+      <div class="barra">
+        <h2>Solicitudes</h2>
+        <label>Ver
+          <select id="filtro">
+            <option value="pendiente">Pendientes</option>
+            <option value="aprobada">Aprobadas</option>
+            <option value="rechazada">Rechazadas</option>
+            <option value="">Todas</option>
+          </select>
+        </label>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Pedida</th><th>Clase</th><th>Alumno</th><th>Profesor</th><th>La pide</th><th>Motivo</th><th>Estado</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/js/comun.js"></script>
+  <script src="/js/cancelaciones.js"></script>
+</body>
+</html>

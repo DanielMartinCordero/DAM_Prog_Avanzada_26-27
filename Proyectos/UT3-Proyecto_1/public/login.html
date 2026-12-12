@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · Autoescuela</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="/login.html">🚗 Autoescuela</a>
+    <nav>
+      <a href="/docs/">Documentación</a>
+    </nav>
+  </header>
+  <main>
+    <section class="panel login">
+      <h1>Iniciar sesión</h1>
+      <form id="formulario" class="formulario">
+        <label class="ancho">Email <input name="email" type="email" required autocomplete="username" autofocus></label>
+        <label class="ancho">Contraseña <input name="password" type="password" required autocomplete="current-password"></label>
+        <div class="acciones"><button type="submit">Entrar</button></div>
+      </form>
+      <p id="mensaje" class="mensaje" role="status"></p>
+      <p class="pista">Usuarios de prueba (contraseña <code>1234</code>): admin@autoescuela.test · javier.martin@autoescuela.test · lucia.ng@correo.test</p>
+    </section>
+  </main>
+  <script src="/js/comun.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

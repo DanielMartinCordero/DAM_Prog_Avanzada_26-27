@@ -6,14 +6,17 @@
   <title>Clases · Autoescuela</title>
   <link rel="stylesheet" href="/css/estilos.css">
 </head>
-<body>
+<body data-roles="admin">
   <header class="cabecera">
     <a class="marca" href="/">🚗 Autoescuela</a>
     <nav>
-      <a href="/">Inicio</a>
-      <a href="/profesores.html">Profesores</a>
-      <a href="/alumnos.html">Alumnos</a>
-      <a href="/clases.html" class="activo">Clases</a>
+      <a href="/" data-rol="admin">Inicio</a>
+      <a href="/profesores.html" data-rol="admin">Profesores</a>
+      <a href="/alumnos.html" data-rol="admin">Alumnos</a>
+      <a href="/clases.html" data-rol="admin" class="activo">Clases</a>
+      <a href="/usuarios.html" data-rol="admin">Usuarios</a>
+      <a href="/cancelaciones.html" data-rol="admin">Cancelaciones</a>
+      <a href="/mis-clases.html" data-rol="profesor alumno">Mis clases</a>
       <a href="/docs/">Documentación</a>
     </nav>
   </header>
@@ -38,7 +41,7 @@
       <h2>Listado</h2>
       <table>
         <thead>
-          <tr><th>Fecha</th><th>Hora</th><th>Alumno</th><th>Profesor</th><th>Duración</th><th>Estado</th><th>Observaciones</th></tr>
+          <tr><th>Fecha</th><th>Hora</th><th>Alumno</th><th>Profesor</th><th>Duración</th><th>Estado</th><th>Observaciones</th><th>Acciones</th></tr>
         </thead>
         <tbody id="tabla"></tbody>
       </table>

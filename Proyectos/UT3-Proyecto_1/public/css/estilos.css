@@ -110,3 +110,67 @@ td.vacio { color: var(--suave); text-align: center; padding: 20px; }
 .estado { margin-top: 24px; font-size: 0.9rem; color: var(--suave); }
 .estado.ok { color: var(--ok); }
 .estado.error { color: var(--error); }
+
+/* ---------- Sprint 2: sesión, roles y cancelaciones ---------- */
+
+/* Los enlaces del menú con data-rol se ocultan hasta saber el rol del usuario */
+.cabecera nav a[data-rol] { display: none; }
+.cabecera nav a[data-rol].visible { display: inline-block; }
+
+.usuario { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 0.9rem; }
+
+button.secundario { color: var(--primario); background: #fff; border: 1px solid var(--borde); }
+button.secundario:hover { background: var(--fondo); }
+button.peligro { background: var(--error); }
+button.peligro:hover { background: #8c1d17; }
+button.pequeno, a.boton.pequeno { padding: 4px 10px; font-size: 0.85rem; }
+a.boton {
+  display: inline-block;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primario);
+  border-radius: 6px;
+  text-decoration: none;
+}
+a.boton:hover { background: var(--primario-oscuro); }
+
+.grupo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+/* Etiquetas de estado */
+.etiqueta {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--fondo);
+  color: var(--suave);
+}
+.etiqueta.programada, .etiqueta.pendiente { background: #fff4d6; color: #8a5a00; }
+.etiqueta.realizada, .etiqueta.aprobada, .etiqueta.activo { background: var(--ok-fondo); color: var(--ok); }
+.etiqueta.cancelada, .etiqueta.rechazada, .etiqueta.inactivo { background: var(--error-fondo); color: var(--error); }
+
+.suave { color: var(--suave); }
+.intro { color: var(--suave); }
+.aviso { color: #8a5a00 !important; font-weight: 600; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.barra h2 { margin: 0; }
+.barra select { font: inherit; padding: 6px 8px; border: 1px solid var(--borde); border-radius: 6px; }
+
+/* Login */
+.login { max-width: 420px; margin: 40px auto; }
+.login .formulario { grid-template-columns: 1fr; }
+.pista { margin-top: 18px; font-size: 0.85rem; color: var(--suave); }
+
+/* Ventana para pedir un texto (motivo, respuesta, contraseña) */
+.dialogo { width: min(480px, 92vw); padding: 20px; border: 1px solid var(--borde); border-radius: 10px; }
+.dialogo::backdrop { background: rgba(29, 39, 51, 0.45); }
+.dialogo h2 { margin-top: 0; font-size: 1.1rem; }
+.dialogo label { display: flex; flex-direction: column; gap: 6px; color: var(--suave); font-size: 0.9rem; }
+.dialogo textarea, .dialogo input {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+}
+.dialogo .acciones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

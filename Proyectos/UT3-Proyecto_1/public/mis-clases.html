@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis clases · Autoescuela</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body data-roles="profesor alumno">
+  <header class="cabecera">
+    <a class="marca" href="/">🚗 Autoescuela</a>
+    <nav>
+      <a href="/" data-rol="admin">Inicio</a>
+      <a href="/profesores.html" data-rol="admin">Profesores</a>
+      <a href="/alumnos.html" data-rol="admin">Alumnos</a>
+      <a href="/clases.html" data-rol="admin">Clases</a>
+      <a href="/usuarios.html" data-rol="admin">Usuarios</a>
+      <a href="/cancelaciones.html" data-rol="admin">Cancelaciones</a>
+      <a href="/mis-clases.html" data-rol="profesor alumno" class="activo">Mis clases</a>
+      <a href="/docs/">Documentación</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Mis clases</h1>
+    <p class="intro">Puedes pedir que se cancele una clase programada si faltan más de 24 horas. La administración revisará el motivo y te responderá aquí.</p>
+    <p id="mensaje" class="mensaje" role="status"></p>
+
+    <section class="panel">
+      <h2>Próximas clases</h2>
+      <table>
+        <thead>
+          <tr><th>Fecha</th><th>Hora</th><th id="col-persona">Con</th><th>Duración</th><th>Estado</th><th>Cancelación</th><th></th></tr>
+        </thead>
+        <tbody id="proximas"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Historial</h2>
+      <table>
+        <thead>
+          <tr><th>Fecha</th><th>Hora</th><th id="col-persona-2">Con</th><th>Duración</th><th>Estado</th><th>Cancelación</th></tr>
+        </thead>
+        <tbody id="historial"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/js/comun.js"></script>
+  <script src="/js/mis-clases.js"></script>
+</body>
+</html>

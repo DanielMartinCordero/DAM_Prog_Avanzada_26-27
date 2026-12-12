@@ -42,4 +42,5 @@ formulario.addEventListener('submit', async (evento) => {
   }
 });
 
-cargarProfesores();
+// Primero se comprueba la sesión (comun.js) y después se cargan los datos
+usuarioActual.then(() => cargarProfesores());

@@ -6,14 +6,17 @@
   <title>Alumnos · Autoescuela</title>
   <link rel="stylesheet" href="/css/estilos.css">
 </head>
-<body>
+<body data-roles="admin">
   <header class="cabecera">
     <a class="marca" href="/">🚗 Autoescuela</a>
     <nav>
-      <a href="/">Inicio</a>
-      <a href="/profesores.html">Profesores</a>
-      <a href="/alumnos.html" class="activo">Alumnos</a>
-      <a href="/clases.html">Clases</a>
+      <a href="/" data-rol="admin">Inicio</a>
+      <a href="/profesores.html" data-rol="admin">Profesores</a>
+      <a href="/alumnos.html" data-rol="admin" class="activo">Alumnos</a>
+      <a href="/clases.html" data-rol="admin">Clases</a>
+      <a href="/usuarios.html" data-rol="admin">Usuarios</a>
+      <a href="/cancelaciones.html" data-rol="admin">Cancelaciones</a>
+      <a href="/mis-clases.html" data-rol="profesor alumno">Mis clases</a>
       <a href="/docs/">Documentación</a>
     </nav>
   </header>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios · Autoescuela</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body data-roles="admin">
+  <header class="cabecera">
+    <a class="marca" href="/">🚗 Autoescuela</a>
+    <nav>
+      <a href="/" data-rol="admin">Inicio</a>
+      <a href="/profesores.html" data-rol="admin">Profesores</a>
+      <a href="/alumnos.html" data-rol="admin">Alumnos</a>
+      <a href="/clases.html" data-rol="admin">Clases</a>
+      <a href="/usuarios.html" data-rol="admin" class="activo">Usuarios</a>
+      <a href="/cancelaciones.html" data-rol="admin">Cancelaciones</a>
+      <a href="/mis-clases.html" data-rol="profesor alumno">Mis clases</a>
+      <a href="/docs/">Documentación</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Usuarios</h1>
+
+    <section class="panel">
+      <h2>Nuevo usuario</h2>
+      <form id="formulario" class="formulario">
+        <label>Rol
+          <select name="rol" id="rol" required>
+            <option value="alumno">Alumno</option>
+            <option value="profesor">Profesor</option>
+            <option value="admin">Administración</option>
+          </select>
+        </label>
+        <label id="campo-persona">Persona <select name="persona" id="persona" required></select></label>
+        <label>Email <input name="email" type="email" required maxlength="100"></label>
+        <label>Contraseña <input name="password" type="password" required minlength="4" autocomplete="new-password"></label>
+        <div class="acciones"><button type="submit">Crear usuario</button></div>
+      </form>
+      <p id="mensaje" class="mensaje" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Listado</h2>
+      <table>
+        <thead>
+          <tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Alta</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/js/comun.js"></script>
+  <script src="/js/usuarios.js"></script>
+</body>
+</html>
