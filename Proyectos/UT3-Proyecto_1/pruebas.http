@@ -4,6 +4,31 @@
 ### Salud: ¿responde la API y la BD?
 GET {{url}}/salud
 
+### ---------- SESIÓN (REST Client guarda la cookie entre peticiones) ----------
+### Login como admin (contraseña de todos los usuarios de prueba: 1234)
+POST {{url}}/login
+Content-Type: application/json
+
+{ "email": "admin@autoescuela.test", "password": "1234" }
+
+### Login como alumna (Lucía)
+POST {{url}}/login
+Content-Type: application/json
+
+{ "email": "lucia.ng@correo.test", "password": "1234" }
+
+### Debe dar 401: contraseña incorrecta
+POST {{url}}/login
+Content-Type: application/json
+
+{ "email": "admin@autoescuela.test", "password": "mala" }
+
+### ¿Quién soy? (401 si no hay sesión)
+GET {{url}}/yo
+
+### Cerrar sesión
+POST {{url}}/logout
+
 ### ---------- PROFESORES ----------
 GET {{url}}/profesores
 
@@ -66,3 +91,43 @@ POST {{url}}/clases
 Content-Type: application/json
 
 { "alumno_id": 999, "profesor_id": 1, "fecha": "2026-12-09", "hora_inicio": "13:00" }
+
+### ---------- USUARIOS (inicia sesión como admin antes) ----------
+GET {{url}}/usuarios
+
+### Crear usuario para Hugo (alumno 3, no tenía acceso)
+POST {{url}}/usuarios
+Content-Type: application/json
+
+{ "email": "hugo@correo.test", "password": "abcd", "rol": "alumno", "alumno_id": 3 }
+
+### Desactivar el usuario 8 (después no podrá entrar)
+PUT {{url}}/usuarios/8
+Content-Type: application/json
+
+{ "activo": false }
+
+### ---------- CANCELACIONES ----------
+### Como alumna (login de Lucía): sus solicitudes
+GET {{url}}/cancelaciones
+
+### Como alumno: pedir cancelación de una clase suya (debe faltar más de 24 h)
+POST {{url}}/cancelaciones
+Content-Type: application/json
+
+{ "clase_id": 7, "motivo": "Tengo médico esa mañana" }
+
+### Como admin: pendientes
+GET {{url}}/cancelaciones?estado=pendiente
+
+### Como admin: aprobar (la clase pasa a cancelada en la misma transacción)
+PUT {{url}}/cancelaciones/2
+Content-Type: application/json
+
+{ "estado": "aprobada", "respuesta": "Te buscamos otro hueco" }
+
+### Como admin: debe dar 400, al rechazar hay que explicar el motivo
+PUT {{url}}/cancelaciones/2
+Content-Type: application/json
+
+{ "estado": "rechazada" }

@@ -31,10 +31,7 @@
   <header class="cabecera">
     <a class="marca" href="/">🚗 Autoescuela</a>
     <nav>
-      <a href="/">Inicio</a>
-      <a href="/profesores.html">Profesores</a>
-      <a href="/alumnos.html">Alumnos</a>
-      <a href="/clases.html">Clases</a>
+      <a href="/login.html">Entrar en la app</a>
       <a href="/docs/" class="activo">Documentación</a>
     </nav>
   </header>
@@ -177,10 +174,67 @@
     <section class="panel">
       <h2>Códigos de respuesta</h2>
       <table>
-        <tr><td><strong>200</strong> OK</td><td><strong>201</strong> creado</td><td><strong>204</strong> borrado</td></tr>
-        <tr><td><strong>400</strong> datos no válidos</td><td><strong>404</strong> no existe</td><td><strong>409</strong> DNI/email repetido o tiene clases</td></tr>
+        <tr><td><strong>200</strong> OK</td><td><strong>201</strong> creado</td><td><strong>204</strong> borrado / sesión cerrada</td></tr>
+        <tr><td><strong>400</strong> datos no válidos</td><td><strong>401</strong> no has iniciado sesión</td><td><strong>403</strong> tu rol no puede hacer eso</td></tr>
+        <tr><td><strong>404</strong> no existe (o no es tuyo)</td><td><strong>409</strong> conflicto: repetido, tiene datos asociados, menos de 24 h…</td><td></td></tr>
         <tr><td><strong>503</strong> sin conexión con MySQL</td><td><strong>500</strong> error interno</td><td></td></tr>
       </table>
+    </section>
+
+    <h1 id="sprint-2">Sprint 2 · Login, roles y cancelaciones</h1>
+    <p>Cada persona entra con su email y contraseña, y la API solo le deja hacer lo que permite su rol. Las contraseñas se guardan cifradas con <strong>bcrypt</strong> y la sesión se guarda en el servidor con <strong>express-session</strong>: el navegador solo lleva una cookie con el id de la sesión.</p>
+
+    <section class="panel">
+      <h2>Roles</h2>
+      <table>
+        <tr><th>Qué se puede hacer</th><th>Admin</th><th>Profesor</th><th>Alumno</th></tr>
+        <tr><td>Alta de profesores, alumnos y usuarios; activar, desactivar y cambiar contraseñas</td><td>Sí</td><td>No</td><td>No</td></tr>
+        <tr><td>Programar clases y marcarlas como realizadas o canceladas</td><td>Sí</td><td>No</td><td>No</td></tr>
+        <tr><td>Ver clases</td><td>Todas</td><td>Las suyas</td><td>Las suyas</td></tr>
+        <tr><td>Pedir la cancelación de una clase (más de 24 h antes, con motivo)</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+        <tr><td>Aprobar o rechazar cancelaciones y reasignar la clase</td><td>Sí</td><td>No</td><td>No</td></tr>
+      </table>
+      <p>Los permisos se comprueban en el servidor con los middlewares <code>requireLogin</code> y <code>requireRol</code> (<code>src/middlewares/auth.js</code>). Que la web oculte un botón es solo comodidad: si alguien llama a la API a mano, el servidor responde 401 o 403. Un profesor o un alumno que pide <code>/api/clases</code> solo recibe sus clases, ponga lo que ponga en la URL.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Flujo de una cancelación</h2>
+      <ol class="pasos">
+        <li>El alumno o el profesor pulsa «Solicitar cancelación» en <em>Mis clases</em> y escribe el motivo.</li>
+        <li>El servidor comprueba que la clase es suya, que está <code>programada</code>, que faltan más de 24 h (<code>TIMESTAMP(fecha, hora_inicio) &gt; NOW() + INTERVAL 24 HOUR</code>) y que no hay otra solicitud pendiente. Si no, responde <strong>409</strong>.</li>
+        <li>Se guarda la solicitud como <code>pendiente</code>. La clase sigue programada.</li>
+        <li>El admin la ve en <em>Cancelaciones</em> y la aprueba o la rechaza (al rechazar debe explicar por qué).</li>
+        <li>Al aprobar se cambian dos tablas en una <strong>transacción</strong>: la solicitud pasa a <code>aprobada</code> y la clase a <code>cancelada</code>. O se guardan las dos cosas o ninguna.</li>
+        <li>El admin pulsa «Reasignar» y programa otra clase para el mismo alumno, con el formulario ya rellenado.</li>
+        <li>El alumno y el profesor ven en <em>Mis clases</em> el estado de la solicitud y la respuesta.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>Rutas nuevas de la API</h2>
+      <table>
+        <tr><th>Método</th><th>Ruta</th><th>Quién</th><th>Qué hace</th><th>Respuesta</th></tr>
+        <tr><td>POST</td><td><code>/api/login</code></td><td>público</td><td>inicia sesión con <code>{ email, password }</code></td><td>200 · 400 · 401</td></tr>
+        <tr><td>POST</td><td><code>/api/logout</code></td><td>público</td><td>cierra la sesión</td><td>204</td></tr>
+        <tr><td>GET</td><td><code>/api/yo</code></td><td>con sesión</td><td>quién ha iniciado sesión</td><td>200 · 401</td></tr>
+        <tr><td>GET</td><td><code>/api/usuarios</code></td><td>admin</td><td>listar usuarios (sin el hash)</td><td>200</td></tr>
+        <tr><td>POST</td><td><code>/api/usuarios</code></td><td>admin</td><td>crear <code>{ email, password, rol, profesor_id | alumno_id }</code></td><td>201 · 400 · 409</td></tr>
+        <tr><td>PUT</td><td><code>/api/usuarios/:id</code></td><td>admin</td><td><code>{ activo }</code> y/o <code>{ password }</code></td><td>200 · 400 · 404 · 409</td></tr>
+        <tr><td>GET</td><td><code>/api/cancelaciones?estado=</code></td><td>con sesión</td><td>admin: todas; profesor y alumno: las de sus clases</td><td>200</td></tr>
+        <tr><td>POST</td><td><code>/api/cancelaciones</code></td><td>profesor, alumno</td><td>pedir cancelación <code>{ clase_id, motivo }</code></td><td>201 · 400 · 404 · 409</td></tr>
+        <tr><td>PUT</td><td><code>/api/cancelaciones/:id</code></td><td>admin</td><td>resolver <code>{ estado: aprobada | rechazada, respuesta }</code></td><td>200 · 400 · 404 · 409</td></tr>
+      </table>
+      <p>Las rutas del sprint 1 siguen igual, pero ahora piden sesión: profesores y alumnos solo para el admin; en clases, cualquiera puede leer (cada uno lo suyo) y solo el admin crea, modifica o borra.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Montaje del sprint 2</h2>
+      <ol class="pasos">
+        <li><code>npm install</code> (añade <code>bcryptjs</code> y <code>express-session</code>).</li>
+        <li>Volver a crear la base de datos: <code>db/schema.sql</code> y después <code>db/seed.sql</code>. Se añaden las tablas <code>usuarios</code> y <code>solicitudes_cancelacion</code>.</li>
+        <li>En el <code>.env</code>, añadir <code>SESSION_SECRET</code> con un texto largo y aleatorio: <code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code>. Sin él, el servidor no arranca.</li>
+        <li>Entrar en <code>http://localhost:3000/login.html</code>. Usuarios de prueba (contraseña <code>1234</code>): <code>admin@autoescuela.test</code>, <code>javier.martin@autoescuela.test</code> (profesor), <code>lucia.ng@correo.test</code> (alumna).</li>
+      </ol>
     </section>
   </main>
 </body>
