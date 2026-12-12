@@ -31,16 +31,59 @@ async function cargarDesplegables() {
   }
 }
 
+// Cambia el estado de una clase (realizada o cancelada) y actualiza la fila
+async function cambiarEstado(clase, estado) {
+  try {
+    const actualizada = await api(`/api/clases/${clase.id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ estado }),
+    });
+    clases[clases.indexOf(clase)] = actualizada;
+    pintarClases();
+    mostrarMensaje(`Clase del ${fechaES(clase.fecha)} marcada como ${estado}`, 'ok');
+  } catch (err) {
+    mostrarMensaje(err.message, 'error');
+  }
+}
+
+// Solo las clases programadas tienen acciones
+function accionesDe(clase) {
+  if (clase.estado !== 'programada') return '';
+  return grupo(
+    crearBoton('Realizada', () => cambiarEstado(clase, 'realizada')),
+    crearBoton('Cancelar', () => cambiarEstado(clase, 'cancelada'), 'peligro'),
+  );
+}
+
 function pintarClases() {
   pintarTabla('tabla', clases, [
     (c) => fechaES(c.fecha),
-    (c) => c.hora_inicio.slice(0, 5),
+    (c) => horaCorta(c.hora_inicio),
     (c) => c.alumno,
     (c) => c.profesor,
     (c) => `${c.duracion_min} min`,
-    (c) => c.estado,
+    (c) => etiqueta(c.estado),
     (c) => c.observaciones,
+    accionesDe,
   ], 'Todavía no hay clases');
+}
+
+// Si se llega desde «Reasignar» (panel de cancelaciones), la URL trae
+// el alumno, el profesor y una observación: se rellena el formulario con ellos.
+function rellenarDesdeURL() {
+  const parametros = new URLSearchParams(location.search);
+  let rellenado = false;
+  for (const campo of ['alumno_id', 'profesor_id', 'observaciones', 'duracion_min']) {
+    const valor = parametros.get(campo);
+    if (valor && formulario.elements[campo]) {
+      formulario.elements[campo].value = valor;
+      rellenado = true;
+    }
+  }
+  if (rellenado) {
+    mostrarMensaje('Reasignación: elige la nueva fecha y hora de la clase', 'ok');
+    formulario.elements.fecha.focus();
+  }
 }
 
 async function cargarClases() {
@@ -68,5 +111,9 @@ formulario.addEventListener('submit', async (evento) => {
   }
 });
 
-cargarDesplegables();
-cargarClases();
+// Primero se comprueba la sesión (comun.js) y después se cargan los datos
+usuarioActual.then(async () => {
+  await cargarDesplegables(); // antes de rellenar: los <select> necesitan sus opciones
+  rellenarDesdeURL();
+  cargarClases();
+});
